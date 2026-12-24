@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+/* Class-based dark mode toggle */
+@variant dark (.dark &, &.dark);
+
+:root {
+  --bg-base: #F4F1EA;
+  --bg-surface: #FFFFFF;
+  --bg-raised: #EAE6DC;
+  --text-primary: #151513;
+  --text-secondary: #6B665C;
+  --text-dimmed: #9E988D;
+  --border-hairline: #DDD8CD;
+  --border-hover: #BFB8A9;
+  --accent: #0A84FF;
+  --accent-hover: #0070DF;
+  --overdue: #CE2C31;
+
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.dark {
+  --bg-base: #0E0E0C;
+  --bg-surface: #151513;
+  --bg-raised: #1C1C19;
+  --text-primary: #ECE8DF;
+  --text-secondary: #8A867C;
+  --text-dimmed: #55524A;
+  --border-hairline: #2A2A26;
+  --border-hover: #3E3E38;
+  --accent: #0A84FF;
+  --accent-hover: #0070DF;
+  --overdue: #E5484D;
+}
+
+@theme {
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-display: var(--font-display);
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  background-color: var(--bg-base);
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hairline rule and panel utilities */
+.border-hairline {
+  border-color: var(--border-hairline);
+}
+
+.bg-base {
+  background-color: var(--bg-base);
+}
+
+.bg-surface {
+  background-color: var(--bg-surface);
+}
+
+.bg-raised {
+  background-color: var(--bg-raised);
+}
+
+.text-bone,
+.text-primary {
+  color: var(--text-primary);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.text-dimmed {
+  color: var(--text-dimmed);
+}
+
+.text-accent {
+  color: var(--accent);
+}
+
+.bg-accent {
+  background-color: var(--accent);
+}
+
+.border-accent {
+  border-color: var(--accent);
+}
+
+.text-overdue {
+  color: var(--overdue);
+}
+
+.border-overdue {
+  border-color: var(--overdue);
+}
+
+/* Strict keyboard accessibility */
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Subtle animations */
+@keyframes enterFade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-enter {
+  animation: enterFade 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.delay-40 {
+  animation-delay: 40ms;
+}
+
+.delay-80 {
+  animation-delay: 80ms;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-hairline);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-hover);
+}
+
+/* Print-to-PDF rules for Executive Reports */
+@media print {
+  aside,
+  nav,
+  button,
+  .print\:hidden {
+    display: none !important;
+  }
+  body,
+  html {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  #monthly-report-document {
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+  #monthly-report-document * {
+    color: #111111 !important;
+    border-color: #e2e8f0 !important;
+  }
+}
